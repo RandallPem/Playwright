@@ -23,7 +23,7 @@ test("Get all the usersnames registered", async ({ page }) => {
   const rowCount = await rows.count();
 
   for (let i = 1; i < rowCount; i++) {
-    const cell = rows.nth(i).getByRole("cell").nth(3);
+    const cell = rows.nth(i).getByRole("cell").nth(1);
     const username = await cell.textContent();
 
     if (username) {
