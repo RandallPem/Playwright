@@ -79,11 +79,11 @@ test("Check all de qualifications links", async ({ page }) => {
   const expectedPages = [
     {
       menu: "skills",
-      url: "/web/index.php/admin/viewSkills",
+      url: "https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSkills",
     },
     {
       menu: "Education",
-      url: "/web/index.php/admin/Education",
+      url: "https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewEducation",
     },
   ];
 
@@ -109,7 +109,7 @@ test("Check all de qualifications links", async ({ page }) => {
     });
 
     await menuOptions.click();
-    await expect(page).toHaveURL(new RegExp(expectedPage.url));
+    await expect(page).toHaveURL(expectedPage.url);
 
     await page
       .getByRole("navigation", { name: "Topbar Menu" })
