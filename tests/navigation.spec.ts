@@ -74,3 +74,46 @@ test("Navigate through left panel", async ({ page }) => {
     }
   }
 });
+
+test("Check all de qualifications links", async ({ page }) => {
+  const expectedPages = [
+    {
+      menu: "skills",
+      url: "/web/index.php/admin/viewSkills",
+    },
+    {
+      menu: "Education",
+      url: "/web/index.php/admin/Education",
+    },
+  ];
+
+  await page.goto(
+    "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+  );
+  await page.getByRole("textbox", { name: "Username" }).fill("Admin");
+  await page.getByRole("textbox", { name: "Password" }).fill("admin123");
+  await page.getByRole("button", { name: "Login" }).click();
+
+  await page.getByRole("link", { name: "Admin" }).click();
+
+  await page
+    .getByRole("navigation", { name: "Topbar Menu" })
+    .getByText("Qualifications")
+    .click();
+
+  const qualificationsOptions = page.getByRole("menu").locator("li");
+
+  for (let expectedPage of expectedPages) {
+    const menuOptions = qualificationsOptions.filter({
+      hasText: expectedPage.menu,
+    });
+
+    await menuOptions.click();
+    await expect(page).toHaveURL(new RegExp(expectedPage.url));
+
+    await page
+      .getByRole("navigation", { name: "Topbar Menu" })
+      .getByText("Qualifications")
+      .click();
+  }
+});
